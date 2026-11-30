@@ -93,7 +93,7 @@ class MongolidUserProvider implements UserProvider
      * @return UserContract|null
      * @throws BindingResolutionException
      */
-    public function retrieveByToken($identifier, $token)
+    public function retrieveByToken($identifier, #[SensitiveParameter] mixed $token)
     {
         /** @var UserContract|null $user */
         $user = $this->createModel()->first(
@@ -110,7 +110,7 @@ class MongolidUserProvider implements UserProvider
      */
     public function updateRememberToken(
         UserContract $user,
-        $token
+        #[SensitiveParameter] mixed $token
     ): void {
         $user->setRememberToken($token);
         $user->save();
